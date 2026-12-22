@@ -1,0 +1,34 @@
+{
+  "scope": "synthetic smoke benchmark; not a clinical accuracy estimate",
+  "encoder": "hashing-v1:512",
+  "backend": "numpy",
+  "concept_count": 7,
+  "query_count": 7,
+  "repeats": 100,
+  "timed_queries": 700,
+  "top_k_timed": 5,
+  "recall_at_1": 1.0,
+  "recall_at_5": 1.0,
+  "mrr": 1.0,
+  "build_ms": 0.288167,
+  "latency_ms": {
+    "mean": 0.042619495714285714,
+    "p50": 0.042458,
+    "p95": 0.052625
+  },
+  "timing_includes": "query encoding, normalization, search, result validation",
+  "timing_excludes": "fixture load, index build/load, process startup, warmup",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "arm",
+  "python": "3.11.15",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pydantic": "2.14.4"
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  }
+}

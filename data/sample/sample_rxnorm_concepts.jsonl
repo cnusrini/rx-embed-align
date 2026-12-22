@@ -1,0 +1,7 @@
+{"rxcui": "SYN-001", "canonical_name": "acetaminophen 500 MG Oral Tablet", "tty": "SCD", "ingredients": ["acetaminophen"], "strength": "500 mg", "dose_form": "oral tablet"}
+{"rxcui": "SYN-002", "canonical_name": "acetaminophen 325 MG Oral Tablet", "tty": "SCD", "ingredients": ["acetaminophen"], "strength": "325 mg", "dose_form": "oral tablet"}
+{"rxcui": "SYN-003", "canonical_name": "acetaminophen 500 MG Oral Capsule", "tty": "SCD", "ingredients": ["acetaminophen"], "strength": "500 mg", "dose_form": "oral capsule"}
+{"rxcui": "SYN-004", "canonical_name": "triamcinolone acetonide 0.1% Topical Cream", "tty": "SCD", "ingredients": ["triamcinolone"], "strength": "0.1% w/w", "dose_form": "topical cream"}
+{"rxcui": "SYN-005", "canonical_name": "triamcinolone acetonide 0.025% Topical Cream", "tty": "SCD", "ingredients": ["triamcinolone"], "strength": "0.025% w/w", "dose_form": "topical cream"}
+{"rxcui": "SYN-006", "canonical_name": "metformin hydrochloride 1000 MG Extended Release Oral Tablet", "tty": "SCD", "ingredients": ["metformin"], "strength": "1000 mg", "dose_form": "extended release oral tablet"}
+{"rxcui": "SYN-007", "canonical_name": "metformin hydrochloride 500 MG Extended Release Oral Tablet", "tty": "SCD", "ingredients": ["metformin"], "strength": "500 mg", "dose_form": "extended release oral tablet"}

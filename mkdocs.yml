@@ -1,0 +1,21 @@
+site_name: rx-embed-align
+site_url: https://cnusrini.github.io/rx-embed-align/
+repo_url: https://github.com/cnusrini/rx-embed-align
+theme:
+  name: material
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Training guide: training_guide.md
+  - Benchmarks: benchmarks.md
+  - Tutorials:
+      - Align a list: tutorials/01_align_pharmacy_list.md
+      - Custom encoders: tutorials/02_train_custom_encoder.md
+      - CPU deployment: tutorials/03_onnx_cpu_deployment.md
+  - API: api_reference.md
