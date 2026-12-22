@@ -1,58 +1,73 @@
 # rx-embed-align
-Contrastive ML drug entity resolution &amp; RxNorm ontology matcher in Python: ontology hard-negative mining, HNSW vector search &amp; ONNX CPU inference.
 
-# rx-embed-align
+Offline drug entity retrieval and ontology-guided hard-negative mining for Python 3.10–3.12.
 
-**Contrastive ML drug entity resolution & RxNorm ontology matching on CPU — fast, calibrated, and 100% offline.**
+[![CI](https://github.com/cnusrini/rx-embed-align/actions/workflows/ci.yml/badge.svg)](https://github.com/cnusrini/rx-embed-align/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-[![CI](https://shields.io)](https://github.com)
-[![License](https://shields.io)](LICENSE)
-[![Python](https://shields.io)](https://python.org)
-[![Docs](https://shields.io)](https://github.io)
+The v0.1.0 foundation includes deterministic pharmacy noise, explicit-attribute
+hard-negative mining, RxNorm RRF ingestion, normalized Parquet/JSONL interchange,
+NumPy cosine retrieval, optional FAISS/HNSW indexes, portable persistence, and a JSON CLI.
+The default encoder is a small **untrained lexical hashing baseline**. No transformer
+weights are bundled or downloaded. Confidence is `null` until calibration is implemented.
 
----
+## Install from source
 
-## Overview
-
-`rx-embed-align` is a lightweight Python machine learning library that maps messy, abbreviated, and non-standard pharmacy drug descriptions (e.g., `"Triamcinolone Acetonide 0.1% Top Crm 80gm"`) to canonical **NLM RxNorm Concept Unique Identifiers (`RxCUI`)** in `< 3 ms` on a standard CPU.
-
-Lexical string matching (`RapidFuzz`) fails under medical abbreviations and token reordering, while general biomedical embeddings (`PubMedBERT`) routinely confuse medications that share an active ingredient but differ in strength (`0.025%` vs. `0.5%`) or dosage form (`tablet` vs. `ointment`). `rx-embed-align` solves both problems using **ontology-guided hard-negative mining** over RxNorm relationships, **contrastive bi-encoder representation learning**, and **INT8 ONNX CPU quantization**.
-
-### Key Capabilities
-* **Ontology Hard-Negative Mining:** Automatically generates contrastive training triplets from RxNorm sibling concepts (same active ingredient `IN`, distinct strength `SCDC` or dose form `SCDF`) so the model learns fine-grained clinical distinctions.
-* **Sub-3ms CPU Vector Retrieval:** Combines a compact bi-encoder with an embedded HNSW / FAISS index for fast, local Top-K retrieval without GPU hardware or external API calls.
-* **Calibrated Cross-Encoder Reranking:** Optional second-stage reranker outputs temperature-scaled match confidence scores (`0.0–1.0`) to flag ambiguous drug strings for human review.
-* **INT8 ONNX Runtime Export:** Export trained models to quantized ONNX graphs for lightweight, zero-PyTorch production deployment.
-* **100% Offline & HIPAA-Safe:** Runs completely locally behind hospital and pharmacy firewalls.
-
----
-
-## Quickstart
-
-```bash
-pip install rx-embed-align
+```sh
+python -m pip install -e '.[dev,docs]'
+# Optional backends/importer:
+python -m pip install -e '.[faiss,hnsw,parquet]'
 ```
+
+PyPI publication is planned for v0.2.0; the command above installs this checkout.
+
+## Offline quickstart
+
+Run from the repository root:
 
 ```python
-from rx_embed_align import DrugAligner
+from rx_embed_align import DrugAligner, DrugIndex
+from rx_embed_align.miner import load_concepts
 
-# 1. Load a pre-built RxNorm HNSW index + quantized ONNX encoder
-aligner = DrugAligner.load("./rx_index")
-
-# 2. Resolve noisy pharmacy text to canonical RxNorm concepts
-result = aligner.align("Triamcinolone 0.1% Top Crm 80gm", top_k=3)
-
-for cand in result.candidates:
-    print(f"RxCUI: {cand.rxcui} | {cand.name} | Confidence: {cand.confidence:.3f}")
+concepts = load_concepts("data/sample/sample_rxnorm_concepts.jsonl")
+aligner = DrugAligner(DrugIndex.build(concepts))
+print(aligner.align("acetaminophen 500 mg tab UD", top_k=1).model_dump_json())
 ```
 
----
+The sample returns `SYN-001`, a deliberately fictitious identifier, with a cosine
+score and unset confidence. These fixtures contain no PHI and are not verified
+RxNorm records. For actual RxCUIs, build an index from a pinned NLM RxNorm release.
 
-## Why `rx-embed-align`?
+```sh
+rx-embed-align build-index data/sample/sample_rxnorm_concepts.jsonl /tmp/rx-demo-index
+rx-embed-align align /tmp/rx-demo-index 'acetaminophen 500 mg tab UD' --top-k 3
+rx-embed-align mine data/sample/sample_rxnorm_concepts.jsonl --seed 0
+python benchmarks/eval_rxnorm_retrieval.py --output benchmarks/results_sample.json
+```
 
-| Approach | Abbreviations & Typos | Distinguishes Strength & Form | Latency (CPU) | Offline / HIPAA-Safe |
-| :--- | :--- | :--- | :--- | :--- |
-| **Fuzzy / Lexical (`RapidFuzz`)** | Poor | Moderate | `< 1 ms` | Yes |
-| **General Biomedical LLM / BERT** | Good | Poor (confuses doses) | `25 – 150 ms` | Heavy RAM/GPU |
-| **External REST APIs (RxNav)** | Poor on noisy text | Good | `50 – 250 ms` | No (rate-limited) |
-| **`rx-embed-align` (Ours)** | **High** | **High (Hard-Negative Trained)** | **`< 3 ms` (ONNX)** | **Yes (100% local)** |
+Index output directories must be new. `batch` reads UTF-8 descriptions one per line
+and emits one JSON object per nonblank input line. `build-index --backend faiss`
+and `--backend hnsw` require the corresponding optional dependency.
+
+## Status and validation
+
+Accuracy and latency on seven synthetic examples are smoke measurements, not a
+clinical evaluation. See [benchmark methodology](docs/benchmarks.md) and the measured
+[JSON artifact](benchmarks/results_sample.json). `<2 ms` retrieval and `<3 ms`
+end-to-end latency remain unverified release targets for representative RxNorm data.
+
+Training, INT8 ONNX, pretrained weights, probability calibration, and reranking are
+roadmap work. See [REQUIREMENTS.md](REQUIREMENTS.md) for scope and acceptance criteria.
+
+```sh
+pytest
+ruff check .
+ruff format --check .
+mypy --strict src/rx_embed_align
+python -m build
+mkdocs build --strict
+```
+
+[Documentation source](docs/index.md) · [Contributing](CONTRIBUTING.md) ·
+[Code of conduct](CODE_OF_CONDUCT.md). GitHub Pages deployment is configured;
+a hosted site requires pushing this repository and enabling Pages via GitHub Actions.
