@@ -1,0 +1,7 @@
+{"query": "acetaminophen 500 mg tab UD", "expected_rxcui": "SYN-001"}
+{"query": "acetaminophen 325 mg oral tab", "expected_rxcui": "SYN-002"}
+{"query": "acetaminophen 500 mg cap", "expected_rxcui": "SYN-003"}
+{"query": "triamcinolone acetonide 0.1% top crm 80gm", "expected_rxcui": "SYN-004"}
+{"query": "triamcinolone acetonide 0.025% top crm", "expected_rxcui": "SYN-005"}
+{"query": "metformin hydrochloride 1000 mg extended release oral tab", "expected_rxcui": "SYN-006"}
+{"query": "metformin hydrochloride 500 mg extended release oral tab", "expected_rxcui": "SYN-007"}

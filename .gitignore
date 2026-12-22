@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# rx-embed-align local artifacts
+.venv/
+*.py[cod]
+site/
+.DS_Store
+._*
+checkpoints/
