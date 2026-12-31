@@ -11,6 +11,11 @@ NumPy cosine retrieval, optional FAISS/HNSW indexes, portable persistence, and a
 The default encoder is a small **untrained lexical hashing baseline**. No transformer
 weights are bundled or downloaded. Confidence is `null` until calibration is implemented.
 
+## Community
+
+Join our [Discord community](https://discord.gg/DfKbAwmNG) to ask questions,
+share ideas, and collaborate on rx-embed-align.
+
 ## Install from source
 
 ```sh
