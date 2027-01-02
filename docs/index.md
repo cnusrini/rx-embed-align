@@ -17,5 +17,11 @@ print(aligner.align("acetaminophen 500 mg tab UD", top_k=1).model_dump_json())
 ```
 
 Run from the checkout root. Sample identifiers are synthetic. The default encoder
-is untrained, similarity is not a probability, and confidence is null. See the
-[architecture](architecture.md), [benchmarks](benchmarks.md), and [API](api_reference.md).
+is untrained, similarity is not a probability, and confidence is null. Retrieved
+candidates require review; they are not automatic medication decisions. Read
+[how to interpret scores and review candidates](similarity_and_review.md) before
+using results in a workflow.
+
+See the [architecture](architecture.md), [benchmarks](benchmarks.md),
+[API reference](api_reference.md), and the planned
+[calibration and abstention notes](calibration_and_abstention.md).

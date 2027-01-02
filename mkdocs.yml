@@ -11,6 +11,8 @@ plugins:
           paths: [src]
 nav:
   - Home: index.md
+  - Similarity scores and review: similarity_and_review.md
+  - Calibration and abstention: calibration_and_abstention.md
   - Architecture: architecture.md
   - Training guide: training_guide.md
   - Benchmarks: benchmarks.md
